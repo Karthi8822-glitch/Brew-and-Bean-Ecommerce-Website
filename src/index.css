@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --color-espresso: #24150F;
+  --color-coffee: #593A2B;
+  --color-caramel: #B87945;
+  --color-caramel-light: #d89662;
+  --color-caramel-dark: #8c5324;
+  --color-cream: #F5EBDD;
+  --color-cream-light: #FAF5EE;
+  --color-warm-white: #FFFDF8;
+  --color-dark-text: #211812;
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: #F5EBDD;
+  }
+  
+  body {
+    background-color: var(--color-warm-white);
+    color: var(--color-dark-text);
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #24150F;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #593A2B;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B87945;
+}
+
+/* Steam Animation */
+@keyframes steam-rise {
+  0% {
+    transform: translateY(0) scaleX(1) scaleY(1);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-40px) scaleX(1.4) scaleY(1.2) translateX(10px);
+    opacity: 0.4;
+  }
+  80% {
+    transform: translateY(-80px) scaleX(1.8) scaleY(1.5) translateX(-8px);
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateY(-120px) scaleX(2.2) scaleY(1.8) translateX(15px);
+    opacity: 0;
+  }
+}
+
+.animate-steam-1 {
+  animation: steam-rise 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-steam-2 {
+  animation: steam-rise 5s cubic-bezier(0.4, 0, 0.2, 1) infinite 1.5s;
+}
+
+.animate-steam-3 {
+  animation: steam-rise 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite 3s;
+}
+
+/* Floating animation */
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(4deg);
+  }
+}
+
+.animate-float {
+  animation: float-gentle 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-gentle 7s ease-in-out infinite 2s;
+}
+
+/* Subtle Shimmer */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer-text {
+  background: linear-gradient(90deg, #F5EBDD 0%, #FFFDF8 40%, #B87945 60%, #F5EBDD 100%);
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shimmer 6s linear infinite;
+}
