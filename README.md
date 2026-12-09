@@ -12,8 +12,6 @@ A modern full-stack web application for an artisanal coffee house. Features an a
 
 ## 🌟 Live Application
 - **Primary Production URL**: [https://brew-and-bean-seven.vercel.app](https://brew-and-bean-seven.vercel.app)
-- **Alternative Edge Alias**: [https://brew-and-bean-praveena15.vercel.app](https://brew-and-bean-praveena15.vercel.app)
-
 ---
 
 ## 🚀 Key Features
